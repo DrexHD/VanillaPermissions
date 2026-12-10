@@ -67,8 +67,8 @@ publishMods {
         accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
         projectId = "686569"
         minecraftVersions.addAll(findProperty("curseforge_minecraft_versions")!!.toString().split(", "))
-	client = true
-	server = true
+        client = true
+        server = true
     }
     modrinth {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
