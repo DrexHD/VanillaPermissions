@@ -1,9 +1,6 @@
 package me.drex.vanillapermissions.mixin.command;
 
 //? if >= 1.21.6 {
-
-import static net.minecraft.commands.Commands.getParseException;
-
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
@@ -14,6 +11,12 @@ import com.llamalad7.mixinextras.sugar.Local;
 import me.drex.vanillapermissions.util.Permission;
 import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.ChatFormatting;
+//? if >= 26.4 {
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.ParseContext;
+//? } else {
+//import static net.minecraft.commands.Commands.getParseException;
+//? }
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundChangeGameModePacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -135,9 +138,21 @@ public abstract class ServerGamePacketListenerImplMixin {
 
     @Unique
     private boolean checkPermission(String command) {
-        var parsed = player.level().getServer().getCommands().getDispatcher()
+        //? if >= 26.4 {
+        var commands = player.level().getServer().getCommands();
+        var source = player.createCommandSourceStack();
+        try {
+            commands.parseBox().parse(command, ParseContext.of(source)).unpack();
+            return true;
+        } catch (CommandSyntaxException e) {
+            return false;
+        }
+        //? } else {
+        /*var parsed = player.level().getServer().getCommands().getDispatcher()
             .parse(command, player.createCommandSourceStack());
-        return getParseException(parsed) == null;
+        return getParseException(parsed) == null;*/
+        //? }
+
     }
 }
 //?} else {

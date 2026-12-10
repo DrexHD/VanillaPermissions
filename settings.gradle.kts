@@ -8,13 +8,13 @@ pluginManagement {
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.9"
+    id("dev.kikugie.stonecutter") version "0.10.1"
 }
 
 stonecutter {
     create(rootProject) {
         versions("1.21.11", "1.21.10", "1.21.8", "1.21.5", "1.21.4", "1.21.1", "1.20.1").buildscript("obfuscated.gradle.kts")
-        version("26.3")
-        vcsVersion = "26.3"
+        versions("26.3", "26.4")
+        vcsVersion = "26.4"
     }
 }

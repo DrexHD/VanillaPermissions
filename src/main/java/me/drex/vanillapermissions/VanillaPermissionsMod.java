@@ -3,12 +3,21 @@ package me.drex.vanillapermissions;
 import com.mojang.brigadier.tree.CommandNode;
 import me.drex.vanillapermissions.mixin.CommandNodeAccessor;
 import me.drex.vanillapermissions.util.JoinCache;
+//? if >= 26.4 {
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
+import net.minecraft.IdentifierException;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.server.permissions.PermissionProviderCheck;
+//? } else {
 import me.drex.vanillapermissions.util.Permission;
 import me.lucko.fabric.api.permissions.v0.Permissions;
+import net.fabricmc.fabric.api.util.TriState;
+//? }
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.Event;
-import net.fabricmc.fabric.api.util.TriState;
+import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;
@@ -23,6 +32,7 @@ public class VanillaPermissionsMod implements ModInitializer {
     public static final String MOD_ID = "vanilla-permissions";
     public static final Identifier MODIFY_VANILLA_PERMISSIONS_PHASE = id("modify_vanilla_permissions");
     public static final Logger LOGGER = LogManager.getLogger();
+    private static final Predicate<?> DEFAULT_ARGUMENT_PREDICATE = Commands.literal("test").getRequirement();
 
     @Override
     public void onInitialize() {
@@ -46,7 +56,28 @@ public class VanillaPermissionsMod implements ModInitializer {
     }
 
     private Predicate<CommandSourceStack> createPredicate(String name, Predicate<CommandSourceStack> fallback) {
-        return source -> {
+        //? if >= 26.4 {
+        String suffix = name.replace('.', '/').replace(':', '.').toLowerCase();
+        try {
+            Identifier permission = Identifier.withDefaultNamespace("command/").withSuffix(suffix);
+            if (fallback instanceof PermissionProviderCheck<?>(PermissionCheck check)) {
+                if (check instanceof PermissionCheck.AlwaysPass) {
+                    return PermissionPredicates.require(permission, true);
+                } else if (check instanceof PermissionCheck.Require(net.minecraft.server.permissions.Permission.HasCommandLevel(PermissionLevel level))) {
+                    return PermissionPredicates.require(permission, level);
+                }
+            } else if (fallback == DEFAULT_ARGUMENT_PREDICATE) {
+                return PermissionPredicates.require(permission, true);
+            }
+            LOGGER.warn("Unknown permission check {} for '{}'", fallback, name);
+            return fallback;
+        } catch (IdentifierException identifierException) {
+            // Commands using special characters like '*', '=', ...
+            LOGGER.warn("Invalid identifier suffix: {}", suffix);
+            return fallback;
+        }
+        //? } else {
+        /*return source -> {
             try {
                 TriState triState = Permissions.getPermissionValue(source, Permission.COMMAND.formatted(name));
                 return triState.orElseGet(() -> fallback.test(source));
@@ -54,7 +85,8 @@ public class VanillaPermissionsMod implements ModInitializer {
                 // Fallback if permission check failed
                 return fallback.test(source);
             }
-        };
+        };*/
+        //? }
     }
 
     public static Identifier id(String path) {

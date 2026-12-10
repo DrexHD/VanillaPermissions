@@ -23,7 +23,7 @@ public abstract class CommandSourceStackMixin {
             *///?}
         )
     )
-    public boolean addAdminBroadcastReceivePermission(boolean original, @Local ServerPlayer player) {
+    private /*? if >= 26.4 {*/ static /*? } */boolean addAdminBroadcastReceivePermission(boolean original, @Local ServerPlayer player) {
         return Permissions.check(player, Permission.ADMIN_BROADCAST_RECEIVE, original);
     }
 

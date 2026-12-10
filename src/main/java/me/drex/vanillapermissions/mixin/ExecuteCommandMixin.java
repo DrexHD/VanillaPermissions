@@ -32,8 +32,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
-import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
+//? if >= 26.4 {
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+import static net.minecraft.commands.arguments.IntegerArgument.integer;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.word;
+//? } else {
+/*import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+import static com.mojang.brigadier.arguments.StringArgumentType.getString;
+import static com.mojang.brigadier.arguments.StringArgumentType.word;*/
+//? }
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 import static net.minecraft.commands.arguments.EntityArgument.entities;
@@ -54,7 +63,9 @@ public abstract class ExecuteCommandMixin {
         CommandNode<CommandSourceStack> node,
         LiteralArgumentBuilder<CommandSourceStack> argumentBuilder,
         boolean positive,
-        CommandBuildContext buildContext,
+        //? if < 26.4 {
+        /*CommandBuildContext buildContext,*/
+        //? }
         CallbackInfoReturnable<ArgumentBuilder<CommandSourceStack, ?>> cir
     ) {
         argumentBuilder.then(
@@ -64,9 +75,9 @@ public abstract class ExecuteCommandMixin {
                         .then(
                             addConditional(
                                 node,
-                                argument("permission", StringArgumentType.word()),
+                                argument("permission", word()),
                                 positive,
-                                context -> Permissions.check(EntityArgument.getEntity(context, "entity"), StringArgumentType.getString(context, "permission"))
+                                context -> Permissions.check(EntityArgument.getEntity(context, "entity"), getString(context, "permission"))
                             )
                         )
                 )

@@ -39,8 +39,10 @@ public abstract class GameModeCommandMixin {
     @Overwrite
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> literalArgumentBuilder = Commands.literal("gamemode")
-            //? if > 1.21.10 {
-            .requires(commandSourceStack -> commandSourceStack.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS)));
+            //? if >= 26.4 {
+            .requires(Commands.hasPermission(GameModeCommand.PERMISSION_CHECK));
+            //? } else if > 1.21.10 {
+            /*.requires(commandSourceStack -> commandSourceStack.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS)));*/
             //? } else {
             /*.requires(commandSourceStack -> commandSourceStack.hasPermission(2));
             *///? }

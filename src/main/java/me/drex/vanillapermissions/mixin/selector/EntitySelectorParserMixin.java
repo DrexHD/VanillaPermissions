@@ -1,6 +1,6 @@
 package me.drex.vanillapermissions.mixin.selector;
-//? if >= 1.21.1 {
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+//? if >= 1.21.1 && < 26.4 {
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import me.drex.vanillapermissions.util.Permission;
 import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.commands.CommandSourceStack;
@@ -18,10 +18,10 @@ public abstract class EntitySelectorParserMixin {
             //? if > 1.21.10 {
             target = "Lnet/minecraft/server/permissions/PermissionSet;hasPermission(Lnet/minecraft/server/permissions/Permission;)Z"
             //? } else if >= 1.21.6 {
-            /*target = "Lnet/minecraft/commands/PermissionSource;allowsSelectors()Z"
-            *///?} else {
-            /*target = "Lnet/minecraft/commands/SharedSuggestionProvider;hasPermission(I)Z"
-            *///?}
+            *//*target = "Lnet/minecraft/commands/PermissionSource;allowsSelectors()Z"
+            *//*//?} else {
+            *//*target = "Lnet/minecraft/commands/SharedSuggestionProvider;hasPermission(I)Z"
+            *//*//?}
         )
     )
     private static <S> boolean addSelectorPermission(boolean original, S object) {
@@ -31,14 +31,13 @@ public abstract class EntitySelectorParserMixin {
         return original;
     }
 
-}
+}*/
 //?} else {
-
-/*import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(MinecraftServer.class)
 public abstract class EntitySelectorParserMixin {
 
 }
-*///?}
+//?}
