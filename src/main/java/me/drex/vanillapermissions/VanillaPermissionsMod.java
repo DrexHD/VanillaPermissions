@@ -69,11 +69,11 @@ public class VanillaPermissionsMod implements ModInitializer {
             } else if (fallback == DEFAULT_ARGUMENT_PREDICATE) {
                 return PermissionPredicates.require(permission, true);
             }
-            LOGGER.warn("Unknown permission check {} for '{}'", fallback, name);
+            LOGGER.debug("Unknown permission check {} for '{}'", fallback, name);
             return fallback;
         } catch (IdentifierException identifierException) {
             // Commands using special characters like '*', '=', ...
-            LOGGER.warn("Invalid identifier suffix: {}", suffix);
+            LOGGER.debug("Invalid identifier suffix: {}", suffix);
             return fallback;
         }
         //? } else {
